@@ -1,57 +1,47 @@
-name: Generate Snake Animation
-
+name: Contribution visualisation
 on:
-  # run automatically every 12 hours
   schedule:
-    - cron: "0 */12 * * *" 
-  
-  # allows to manually run the job at any time
+    - cron: '23 3 * * *'
   workflow_dispatch:
-  
-  # run on every push on the master branch
-  push:
-    branches:
-    - main
-    
+permissions:
+  contents: read
+concurrency:
+  group: contribution-visualisation-main
+  cancel-in-progress: false
 jobs:
   generate:
-    permissions:
-      contents: write
+    if: ${{ github.repository == 'upethalaksiluni/upethalaksiluni' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    
+    permissions:
+      contents: write
     steps:
-      # Checkout the repository
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      # Generate the snake files in github folder
-      - name: Generate Snake
-        uses: Platane/snk/svg-only@v3
+      - name: Checkout main
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+      - name: Generate contribution SVGs
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: upethalaksiluni
           outputs: |
             github/snake.svg
             github/snake-dark.svg?palette=github-dark
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Create github directory if it doesn't exist and commit files
-      - name: Commit and Push
+      - name: Prepare and validate assets
+        shell: pwsh
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          
-          # Create github directory if it doesn't exist
-          mkdir -p github
-          
-          # Add the files
-          git add github/snake.svg github/snake-dark.svg
-          
-          # Only commit if there are changes
-          if ! git diff --staged --quiet; then
-            git commit -m "Update snake animation"
-            git push
-          else
-            echo "No changes to commit"
+          ./scripts/prepare-snake.ps1
+          ./scripts/validate-profile.ps1
+      - name: Save changed contribution assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- github/snake.svg github/snake-dark.svg; then
+            echo "Contribution assets are unchanged."
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- github/snake.svg github/snake-dark.svg
+          git commit -m "chore: refresh contribution visualisation"
+          git push origin HEAD:refs/heads/main

@@ -1,0 +1,8 @@
+# Private/unapproved documents; tracked historical assets are unaffected.
+/resume/*.pdf
+/resume/*.docx
+/resume/approved-cvs/
+/certification/*.jpg
+/certification/*.jpeg
+/certification/documents/
+/certification/*.pdf

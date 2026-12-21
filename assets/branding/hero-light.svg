@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="160" viewBox="0 0 960 160" role="img" aria-labelledby="title desc">
+  <title id="title">Engineering Intelligence</title>
+  <desc id="desc">Abstract circuit-like connections between modular software components.</desc>
+  <rect width="960" height="160" rx="14" fill="#f1f6fa"/>
+  <g fill="none" stroke="#d3e0ec" stroke-width="1">
+    <path d="M40 40H920M40 80H920M40 120H920M80 20V140M160 20V140M240 20V140M320 20V140M400 20V140M480 20V140M560 20V140M640 20V140M720 20V140M800 20V140M880 20V140"/>
+  </g>
+  <g fill="none" stroke="#51667b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 80H110L150 40H240L280 80H350L390 120H480L520 80H600L640 40H710L750 80H920"/>
+    <path d="M110 80L150 120H240L280 80M480 120H560L600 80M710 40L750 120H840L880 80"/>
+  </g>
+  <g fill="#f1f6fa" stroke="#087e98" stroke-width="3">
+    <rect x="132" y="22" width="36" height="36" rx="5"/><rect x="262" y="62" width="36" height="36" rx="5"/>
+    <rect x="372" y="102" width="36" height="36" rx="5"/><rect x="502" y="62" width="36" height="36" rx="5"/>
+    <rect x="622" y="22" width="36" height="36" rx="5"/><rect x="732" y="62" width="36" height="36" rx="5"/>
+    <rect x="862" y="62" width="36" height="36" rx="5"/>
+  </g>
+  <g fill="#087e98"><circle cx="40" cy="80" r="4"/><circle cx="920" cy="80" r="4"/><circle cx="480" cy="120" r="4"/><circle cx="600" cy="80" r="4"/></g>
+</svg>
