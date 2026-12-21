@@ -111,11 +111,12 @@ if (-not $SkipGitChecks) {
     # Approval applies only to this exact file and SHA256 hash.
     $approvedCredentials = @{
         'certification/UpethaLaksiluni.png' = '85943589330240CDCAD589224AE06B4D57296B02AE2E8198F3EF7EB43EB20D72'
+        'certification/credentials-carousel.gif' = '05647D3C8AE86CFF71B38A603FE1679B92FB25637B683101696AE766AD31645F'
     }
 
     $sensitive = @(
         $tracked | Where-Object {
-            $_ -match '(?i)^(resume|certification)/.*\.(pdf|doc|docx|png|jpg|jpeg|webp|tiff)$'
+            $_ -match '(?i)^(resume|certification)/.*\.(pdf|doc|docx|png|jpg|jpeg|webp|tiff|gif)$'
         }
     )
 
